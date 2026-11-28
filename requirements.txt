@@ -1,1 +1,7 @@
-pip freeze > requirements.txt
+requests 
+pytest 
+pydantic 
+python-dotenv 
+faker 
+pytest-html
+pytest-xdist
