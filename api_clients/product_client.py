@@ -5,7 +5,7 @@ from api_clients.base_client import BaseClient
 class ProductClient(BaseClient):
     def authenticate(self, username: str, password: str) -> None:
         response = self.post("/auth/login", json={"username": username, "password": password})
-        response.raise_for_status()
+        response.raise_for_status() # if error came like 401, 404, 403 and 500 execution stops here
         token = response.json()["accessToken"]
         # Attach standard Bearer token to the session
         self.session.headers.update({"Authorization": f"Bearer {token}"})
